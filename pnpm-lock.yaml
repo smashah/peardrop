@@ -50,6 +50,7 @@ packageExtensionsChecksum: sha256-K0GkniptdYbC/+KC/CbR575Y0C9IPbEXQlomT677OjQ=
 
 patchedDependencies:
   '@hyperswarm/dht-relay@0.4.3': dbab100bd531693404c8f5c9489baa0a71dd9c82dd954024c00d0a4a9fbc9f28
+  hyperdht@6.33.0: 2fa9fd8a0c1c6a260c582114afd57ae21d3275180a22eceed3b060e1520d5abe
   noise-curve-ed@2.1.0: 75c9cec00ea21a4d044e3af664f8060aee40a52f01cd62eb2df0aa36627fc3ab
   sodium-javascript@0.8.0: 55cfba628504113ffa8239c30fec8267ad149ec699918cec4eda3e241985b245
 
@@ -80,7 +81,7 @@ importers:
         version: 4.0.0-beta.94
       hyperdht:
         specifier: 'catalog:'
-        version: 6.33.0(bare-url@2.4.7)(sodium-javascript@0.8.0(patch_hash=55cfba628504113ffa8239c30fec8267ad149ec699918cec4eda3e241985b245))
+        version: 6.33.0(patch_hash=2fa9fd8a0c1c6a260c582114afd57ae21d3275180a22eceed3b060e1520d5abe)(bare-url@2.4.7)(sodium-javascript@0.8.0(patch_hash=55cfba628504113ffa8239c30fec8267ad149ec699918cec4eda3e241985b245))
       ws:
         specifier: 'catalog:'
         version: 8.21.0
@@ -117,7 +118,7 @@ importers:
         version: 4.0.0-beta.94
       hyperdht:
         specifier: ^6.16.1
-        version: 6.33.0(bare-url@2.4.7)(sodium-javascript@0.8.0(patch_hash=55cfba628504113ffa8239c30fec8267ad149ec699918cec4eda3e241985b245))
+        version: 6.33.0(patch_hash=2fa9fd8a0c1c6a260c582114afd57ae21d3275180a22eceed3b060e1520d5abe)(bare-url@2.4.7)(sodium-javascript@0.8.0(patch_hash=55cfba628504113ffa8239c30fec8267ad149ec699918cec4eda3e241985b245))
       open:
         specifier: ^10.1.0
         version: 10.2.0
@@ -163,7 +164,7 @@ importers:
         version: 4.0.0-beta.94
       hyperdht:
         specifier: 'catalog:'
-        version: 6.33.0(bare-url@2.4.7)(sodium-javascript@0.8.0(patch_hash=55cfba628504113ffa8239c30fec8267ad149ec699918cec4eda3e241985b245))
+        version: 6.33.0(patch_hash=2fa9fd8a0c1c6a260c582114afd57ae21d3275180a22eceed3b060e1520d5abe)(bare-url@2.4.7)(sodium-javascript@0.8.0(patch_hash=55cfba628504113ffa8239c30fec8267ad149ec699918cec4eda3e241985b245))
       smol-toml:
         specifier: 1.7.1
         version: 1.7.1
@@ -2038,7 +2039,7 @@ snapshots:
       compact-encoding-net: 1.3.0
       events: 3.3.0
       graceful-goodbye: 1.3.3
-      hyperdht: 6.33.0(bare-url@2.4.7)(sodium-javascript@0.8.0(patch_hash=55cfba628504113ffa8239c30fec8267ad149ec699918cec4eda3e241985b245))
+      hyperdht: 6.33.0(patch_hash=2fa9fd8a0c1c6a260c582114afd57ae21d3275180a22eceed3b060e1520d5abe)(bare-url@2.4.7)(sodium-javascript@0.8.0(patch_hash=55cfba628504113ffa8239c30fec8267ad149ec699918cec4eda3e241985b245))
       noise-handshake: 3.1.0(bare-url@2.4.7)(sodium-javascript@0.8.0(patch_hash=55cfba628504113ffa8239c30fec8267ad149ec699918cec4eda3e241985b245))
       protomux: 3.11.0
       safety-catch: 1.0.3
@@ -2909,7 +2910,7 @@ snapshots:
       - bare-buffer
       - react-native-b4a
 
-  hyperdht@6.33.0(bare-url@2.4.7)(sodium-javascript@0.8.0(patch_hash=55cfba628504113ffa8239c30fec8267ad149ec699918cec4eda3e241985b245)):
+  hyperdht@6.33.0(patch_hash=2fa9fd8a0c1c6a260c582114afd57ae21d3275180a22eceed3b060e1520d5abe)(bare-url@2.4.7)(sodium-javascript@0.8.0(patch_hash=55cfba628504113ffa8239c30fec8267ad149ec699918cec4eda3e241985b245)):
     dependencies:
       '@hyperswarm/secret-stream': 6.9.1(bare-events@2.9.1)(bare-url@2.4.7)(sodium-javascript@0.8.0(patch_hash=55cfba628504113ffa8239c30fec8267ad149ec699918cec4eda3e241985b245))
       b4a: 1.8.1

@@ -1,0 +1,81 @@
+diff --git a/lib/connect.js b/lib/connect.js
+index 8a3f0db8e05f7afae43344e3d3edea47179a7237..0c77d426bc9e7f81566671749ddb3d4369aedc53 100644
+--- a/lib/connect.js
++++ b/lib/connect.js
+@@ -80,7 +80,8 @@ module.exports = function connect(dht, publicKey, opts = {}) {
+     reusableSocket: !!opts.reusableSocket,
+     handshake: (opts.createHandshake || defaultCreateHandshake)(keyPair, publicKey),
+     request: null,
+-    requesting: false,
++    requesting: null,
++    receiving: null,
+     lan: opts.localConnection !== false,
+     firewall: FIREWALL.UNKNOWN,
+     rawStream: dht.createRawStream({ framed: true, firewall }),
+@@ -439,8 +440,10 @@ async function connectThroughNode(c, address, socket) {
+     if (localAddrs) addresses4.push(...localAddrs)
+ 
+     c.firewall = addr ? FIREWALL.OPEN : FIREWALL.UNKNOWN
+-    c.requesting = true
+-    c.request = await c.handshake.send({
++    // PATCH: routes run in parallel, and `send` is not always immediate: behind
++    // dht-relay it is a round trip to the browser. A route arriving meanwhile
++    // used to see the flag and send an empty handshake. Share the promise.
++    c.requesting = c.handshake.send({
+       error: ERROR.NONE,
+       firewall: c.firewall,
+       holepunch: null,
+@@ -454,7 +457,12 @@ async function connectThroughNode(c, address, socket) {
+       secretStream: {},
+       relayThrough: c.relayThrough ? { publicKey: c.relayThrough, token: c.relayToken } : null
+     })
+-    if (isDone(c)) return
++  }
++
++  if (c.request === null) {
++    const request = await c.requesting
++    if (isDone(c) || c.connect) return
++    c.request = request
+   }
+ 
+   const { serverAddress, clientAddress, relayed, noise } = await c.dht._router.peerHandshake(
+@@ -464,8 +472,28 @@ async function connectThroughNode(c, address, socket) {
+   )
+   if (isDone(c) || c.connect) return
+ 
+-  const payload = await c.handshake.recv(noise)
+-  if (isDone(c) || !payload) return
++  // PATCH: one `recv` at a time. The browser answers one reply per handshake,
++  // so a second call made while the first was in flight took its answer and
++  // left the first route waiting forever, which held up the whole connection.
++  // Waiting, rather than returning, keeps a good reply usable after a bad one.
++  while (c.receiving) {
++    try {
++      await c.receiving
++    } catch (err) {
++      safetyCatch(err)
++    }
++    if (isDone(c) || c.connect) return
++  }
++
++  let payload
++  const receiving = c.handshake.recv(noise)
++  c.receiving = receiving
++  try {
++    payload = await receiving
++  } finally {
++    c.receiving = null
++  }
++  if (isDone(c) || c.connect || !payload) return
+ 
+   if (payload.version !== 1) {
+     maybeDestroyEncryptedSocket(c, SERVER_INCOMPATIBLE())
+@@ -484,7 +512,7 @@ async function connectThroughNode(c, address, socket) {
+ 
+   c.handshake = null
+   c.request = null
+-  c.requesting = false
++  c.requesting = null
+   c.connect = {
+     relayed,
+     relayAddress: address,
