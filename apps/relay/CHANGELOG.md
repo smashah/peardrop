@@ -26,6 +26,13 @@
 
 
 
+
+## 1.7.3
+<sub>2026-12-26</sub>
+
+- [#123](https://github.com/smashah/peardrop/pull/123) [`58d22ba`](https://github.com/smashah/peardrop/commit/58d22ba1e869d30881956ab41ebec17893ae37cf)  *(patch)*
+  Browser sends no longer stall while the relay connects. When two routes to a receiver answered at nearly the same moment, the relay lost one browser reply and waited until the send failed.
+
 ## 1.7.2
 <sub>2026-09-19</sub>
 

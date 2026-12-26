@@ -27,6 +27,12 @@
 
 
 
+
+## 1.7.3
+<sub>2026-12-26</sub>
+
+- *(patch)* Version bump from group with `@peardrop/relay` v1.7.3
+
 ## 1.7.2
 <sub>2026-09-19</sub>
 
